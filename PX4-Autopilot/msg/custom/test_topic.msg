@@ -5,4 +5,4 @@ uint32 id         # 测试值1
 uint32 value         # 测试值2
 uint32[4] array
 uint8 status           # 状态标志
-char[10] name          # 名称字符串
+char[32] name          # 名称字符串

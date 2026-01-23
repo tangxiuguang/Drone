@@ -11,11 +11,12 @@
 #include <signal.h>
 
 // 全局变量
-static bool should_exit = false;
+static volatile bool should_exit = false;
 
 // 信号处理函数
 static void sig_int_handler(int signum)
 {
+    PX4_INFO("Received signal %d, shutting down...", signum);
     should_exit = true;
 }
 
@@ -25,8 +26,10 @@ extern "C" __EXPORT int test_publisher_main(int argc, char *argv[]);
 int test_publisher_main(int argc, char *argv[]) {
     PX4_INFO("Custom Test Publisher starting...");
     
-    // 在主函数开头注册信号处理器
+    // 注册信号处理器
     signal(SIGINT, sig_int_handler);
+    signal(SIGTERM, sig_int_handler);   // kill命令
+    signal(SIGQUIT, sig_int_handler);   // Ctrl+
 
     // 检查参数
     if (argc < 2) {
@@ -53,9 +56,9 @@ int test_publisher_main(int argc, char *argv[]) {
     PX4_INFO("Successfully advertised test_topic");
     
     int count = 0;
-    const int max_count = 10;  // 发布10次后停止
+    //const int max_count = 10;  // 发布10次后停止
 
-    while (count < max_count && should_exit) {
+    while (/*count < max_count && */!should_exit) {
         // 填充消息
         test_msg.timestamp = hrt_absolute_time();
         test_msg.id = count;
