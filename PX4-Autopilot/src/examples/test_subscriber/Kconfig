@@ -1,0 +1,5 @@
+menuconfig EXAMPLES_TEST_SUBSCRIBER
+	bool "test_subscriber"
+	default n
+	---help---
+		Enable support for test_subscriber
