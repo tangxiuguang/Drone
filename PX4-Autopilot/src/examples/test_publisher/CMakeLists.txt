@@ -36,6 +36,8 @@ px4_add_module(
 	MAIN test_publisher
 	COMPILE_FLAGS
 	SRCS
-		test_publisher.cpp
+		test_publisher_main.cpp
+		test_publisher_start.cpp
+		test_publisher_example.cpp
 	DEPENDS
 	)
